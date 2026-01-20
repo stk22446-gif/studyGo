@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Primary - Yellow-Green Gradient Colors */
+    --primary: 68 93% 45%;
+    --primary-start: 65 94% 45%;
+    --primary-end: 90 79% 69%;
+    --primary-foreground: 0 0% 10%;
+
+    /* Warm Gray Background */
+    --background: 40 14% 94%;
+    --foreground: 0 0% 10%;
+
+    /* Card - Slightly lighter warm gray */
+    --card: 40 20% 97%;
+    --card-foreground: 0 0% 10%;
+
+    /* Secondary Card - Dark variant */
+    --card-dark: 220 20% 18%;
+    --card-dark-foreground: 40 14% 94%;
+
+    --popover: 40 20% 97%;
+    --popover-foreground: 0 0% 10%;
+
+    --secondary: 40 10% 88%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 40 8% 85%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 68 93% 50%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 10% 82%;
+    --input: 40 10% 85%;
+    --ring: 68 93% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --dark-surface: 220 20% 14%;
+    --dark-surface-hover: 220 18% 20%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    
+    /* Gradient */
+    --gradient-primary: linear-gradient(135deg, hsl(65 94% 45%), hsl(90 79% 69%));
+    --gradient-primary-hover: linear-gradient(135deg, hsl(65 94% 40%), hsl(90 79% 64%));
+
+    --sidebar-background: 40 14% 94%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 68 93% 45%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 40 10% 88%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 40 10% 82%;
+    --sidebar-ring: 68 93% 45%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 40 14% 94%;
+
+    --card: 220 20% 14%;
+    --card-foreground: 40 14% 94%;
+
+    --popover: 220 20% 14%;
+    --popover-foreground: 40 14% 94%;
+
+    --primary: 68 93% 50%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 40 14% 94%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 40 8% 60%;
+
+    --accent: 68 93% 50%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 40 14% 94%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 68 93% 50%;
+    
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 40 14% 94%;
+    --sidebar-primary: 68 93% 50%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 220 15% 20%;
+    --sidebar-accent-foreground: 40 14% 94%;
+    --sidebar-border: 220 15% 22%;
+    --sidebar-ring: 68 93% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-primary-hover:hover {
+    background: var(--gradient-primary-hover);
+  }
+
+  .card-dark {
+    @apply bg-dark-surface text-card-dark-foreground;
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px -10px hsl(68 93% 45% / 0.4);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px -5px hsl(68 93% 45% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px -5px hsl(68 93% 45% / 0.5);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}

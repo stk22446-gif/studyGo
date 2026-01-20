@@ -1,1 +1,1 @@
-# studygo
+# studyGo
